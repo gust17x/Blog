@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projetos Inovadores — Diário do Curso</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">Projetos <span>Inovadores IA</span></a>
+    <nav>
+      <a href="#posts">Posts</a>
+      <a href="#sobre">Sobre</a>
+      <a class="userName" onclick="addName()" >Seu nome</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-label">Diário do Curso</div>
+    <h1>Anotações & Aprendizados</h1>
+    <p>Registro diário das aulas, projetos e descobertas ao longo do curso de Projetos Inovadores.</p>
+  </div>
+  <div class="hero-meta">
+    <strong id="post-count">0</strong>
+    posts publicados
+  </div>
+
+  <div class="line-separador"></div>
+
+</section>
+
+    
+
+<!-- CONTEÚDO PRINCIPAL -->
+<div class="main-wrap">
+
+  <!-- POSTS -->
+  <main id="posts">
+    <div class="posts" id="posts-list"></div>
+    <div class="empty" id="empty-state" style="display:none">
+      Nenhum post ainda. Clique em <strong>+</strong> para adicionar o primeiro!
+    </div>
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sobre">
+
+    <div class="widget">
+      <div class="widget-title">Sobre</div>
+      <div class="about-name">Meu Blog do Curso</div>
+      <p class="about-text">Espaço pessoal para registrar o que aprendo no curso de Projetos Inovadores — ideias, ferramentas, reflexões e projetos.</p>
+    </div>
+
+    <!-- <div class="widget">
+      <div class="widget-title">Progresso</div>
+      <div class="progress-item">
+        <div class="progress-label">Aulas assistidas <span id="prog-aulas">0%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="fill-aulas"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-label">Projetos entregues <span id="prog-proj">0%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="fill-proj"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-label">Anotações feitas <span id="prog-anot">0%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="fill-anot"></div></div>
+      </div>
+    </div> -->
+
+    <div class="widget">
+      <div class="widget-title">Temas</div>
+      <div class="tag-cloud">
+        <span class="tag">Inovação</span>
+        <span class="tag">Design Thinking</span>
+        <span class="tag">Prototipagem</span>
+        <span class="tag">Pesquisa</span>
+        <span class="tag">Feedback</span>
+        <span class="tag">Ideação</span>
+        <span class="tag">MVP</span>
+        <span class="tag">Aula</span>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<!-- BOTÃO NOVO POST -->
+<button class="fab" id="fab" title="Novo post">+</button>
+
+<!-- MODAL NOVO POST -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <h3>Novo post</h3>
+
+    <div class="form-group">
+      <label>Título</label>
+      <input type="text" id="input-title" placeholder="O que você aprendeu hoje?" />
+    </div>
+
+    <div class="form-group">
+      <label>Tag / Tema</label>
+      <select id="input-tag">
+        <option value="Aula">Aula</option>
+        <option value="Inovação">Inovação</option>
+        <option value="Design Thinking">Design Thinking</option>
+        <option value="Prototipagem">Prototipagem</option>
+        <option value="Ideação">Ideação</option>
+        <option value="MVP">MVP</option>
+        <option value="Reflexão">Reflexão</option>
+        <option value="Outro">Outro</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Resumo (aparece na listagem)</label>
+      <textarea id="input-excerpt" rows="2" placeholder="Uma linha rápida sobre o post..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Conteúdo completo</label>
+      <textarea id="input-content" rows="5" placeholder="Escreva seus aprendizados, anotações, reflexões..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Fotos</label>
+      <div class="photo-upload-area" id="photo-upload-area">
+        <input type="file" id="input-photos" accept="image/*" multiple hidden />
+        <div class="photo-upload-placeholder" id="photo-placeholder" onclick="document.getElementById('input-photos').click()">
+          <span class="photo-upload-icon">🖼</span>
+          <span>Clique para adicionar fotos</span>
+          <span class="photo-upload-hint">JPG, PNG, GIF — múltiplas permitidas</span>
+        </div>
+        <div class="photo-preview-grid" id="photo-preview-grid"></div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="btn-cancel">Cancelar</button>
+      <button class="btn btn-primary" id="btn-save">Publicar</button>
+    </div>
+
+      <div class="footer-fim">
+    <ul>
+      <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Esse fugiat maxime modi molestiae porro harum nam, iure, dolores saepe cum id nostrum iusto consectetur voluptatum amet libero aspernatur reprehenderit quaerat!</li>
+    </ul>
+  </div>
+  </div>
+
+
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
